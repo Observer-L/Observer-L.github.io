@@ -59,11 +59,13 @@ export function InfoView({
         <p className="info-hero__tagline">{profile.role[locale]}</p>
       </header>
 
-      <div className="info-body">
-        {profile.extendedBio.map((paragraph, idx) => (
-          <p key={idx}>{paragraph[locale]}</p>
-        ))}
-      </div>
+      {profile.extendedBio.length > 0 && (
+        <div className="info-body">
+          {profile.extendedBio.map((paragraph, idx) => (
+            <p key={idx}>{paragraph[locale]}</p>
+          ))}
+        </div>
+      )}
 
       <div className="info-mottos" aria-label={locale === 'zh' ? '座右铭' : 'Mottos'}>
         <p className="info-motto">{profile.mottos.primary}</p>

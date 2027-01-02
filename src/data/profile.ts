@@ -16,16 +16,7 @@ export const PROFILE: ProfileData = {
     zh: '探索浏览器端 WebGL 模拟胶片成像、AI 视频导演 Agent Skills 与 Blender 轻量影视预演工具。',
     en: 'Building browser WebGL film tools, director-grade AI video agent skills, and lightweight Blender pre-viz workflows.',
   },
-  extendedBio: [
-    {
-      zh: '我是观测者（Observer-L / LinLi），专注于视觉工具、AI 影像工作流与实时图形创作——目前主力维护浏览器端 WebGL 2 模拟胶片调色工作台（VHS Studio）、面向 Seedance / 即梦的导演级 Agent Skill 套件（SD-Director），以及基于 iPhone Safari 与 Blender 5.x 的无线虚拟摄影机与拆段上传插件。',
-      en: 'I am Observer-L (观测者 / LinLi), an independent developer crafting creative software, real-time graphics, and AI filmmaking pipelines—maintaining a browser-native WebGL 2 analog film workbench (VHS Studio), a director-grade Agent Skill suite for Seedance / Dreamina (SD-Director), and lightweight Blender 5.x virtual camera and pre-viz add-ons.',
-    },
-    {
-      zh: '我相信好的工具应当像一台顺手的实体仪器：界面安静、响应直接、参数透明、完全尊重创作者本地的数据与直觉。本站呈现的全部项目与 Agent Skills 均源自公开的 GitHub 开源仓库。',
-      en: 'I believe creative tools should feel like tactile physical instruments: quiet chrome, immediate feedback, transparent controls, and full respect for local creative ownership. Every project and Agent Skill presented here ships from public open-source repositories.',
-    },
-  ],
+  extendedBio: [],
   statusLabel: {
     zh: '近期专注 WebGL 2 · AI 影像 · Blender',
     en: 'Building WebGL 2 · AI Film · Blender tools',
