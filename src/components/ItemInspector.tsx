@@ -25,8 +25,6 @@ const CATEGORY_LABELS: Record<Exclude<CategoryId, 'all'>, LocalizedText> = {
   'creative-tools': { zh: '创意工具', en: 'Creative Tools' },
   'ai-film': { zh: 'AI 影像', en: 'AI & Film' },
   'visual-looks': { zh: '视觉质感', en: 'Visual Looks' },
-  'web-apps': { zh: 'Web 应用', en: 'Web & Apps' },
-  'data-viz': { zh: '数据可视化', en: 'Data Viz' },
 };
 
 function clamp(value: number, min: number, max: number): number {
@@ -39,7 +37,6 @@ function getWorkPermalink(slug: string, locale: Locale): string {
   }
   const url = new URL(window.location.href);
   url.searchParams.set('item', slug);
-  url.searchParams.delete('essay');
   if (locale === 'en') {
     url.searchParams.set('lang', 'en');
   } else {

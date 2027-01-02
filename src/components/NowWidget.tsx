@@ -9,7 +9,7 @@ export interface NowWidgetProps {
 
 /**
  * Embedded right-column utility card (recent.design Column-N slot 1 pattern)
- * presenting live projects, active tracks, and the legacy archive note link.
+ * presenting live projects, active tracks, and quick links.
  */
 export function NowWidget({
   profile,
@@ -76,12 +76,11 @@ export function NowWidget({
           type="button"
           className="now-widget__row"
           onClick={() => onSelectView('info')}
-          title={profile.legacyArchiveNote[locale]}
         >
           <span className="now-widget__row-label" style={{ color: 'var(--ink-secondary)' }}>
-            {locale === 'zh' ? '关于 · 2017–2019 历史归档' : 'Info · 2017–2019 legacy archive'}
+            {locale === 'zh' ? '关于 · 站点说明' : 'About & Links'}
           </span>
-          <span className="now-widget__row-val">backup →</span>
+          <span className="now-widget__row-val">Info →</span>
         </button>
       </div>
     </section>

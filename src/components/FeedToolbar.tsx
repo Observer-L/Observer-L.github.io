@@ -18,14 +18,11 @@ const CATEGORIES: CategoryOption[] = [
   { id: 'creative-tools', label: { zh: '创意工具', en: 'Creative Tools' } },
   { id: 'ai-film', label: { zh: 'AI 与影视', en: 'AI & Film' } },
   { id: 'visual-looks', label: { zh: '视觉风格', en: 'Visual Looks' } },
-  { id: 'web-apps', label: { zh: 'Web 与应用', en: 'Web & Apps' } },
-  { id: 'data-viz', label: { zh: '数据可视化', en: 'Data Viz' } },
 ];
 
 const SORT_OPTIONS: SortOption[] = [
   { id: 'recent', label: { zh: '最近更新', en: 'Recent' } },
-  { id: 'featured', label: { zh: '精选推荐', en: 'Featured' } },
-  { id: 'popular', label: { zh: '最多星标', en: 'Popular' } },
+  { id: 'featured', label: { zh: '精选', en: 'Featured' } },
 ];
 
 export interface FeedToolbarProps {

@@ -12,27 +12,15 @@
         if (path === '/vhs-studio' || path.indexOf('/vhs-studio/') === 0) {
           return;
         }
-        var legacyProjects = {
-          '/project/mining-twitter-data-with-python': '/?item=mining-twitter-data-with-python',
-          '/project/crazy-pandaman': '/?item=crazy-pandaman',
-          '/project/nfu-guide-map': '/?item=nfu-guide-map',
-          '/project/nfu-laf': '/?item=nfu-laf',
-          '/project/gaodemap-search-api-poi-visualization': '/?item=gaode-poi-viz',
-          '/project/china-earthquakes-visualization': '/?item=china-earthquakes-viz'
-        };
-        if (legacyProjects[path]) {
-          window.location.replace(legacyProjects[path]);
-          return;
-        }
-        if (path === '/blog' || path.indexOf('/blog/') === 0) {
-          window.location.replace('/?view=writing');
-          return;
-        }
         if (path === '/skills') {
           window.location.replace('/?view=skills');
           return;
         }
-        if (path === '/about') {
+        if (path === '/tools') {
+          window.location.replace('/?view=tools');
+          return;
+        }
+        if (path === '/info' || path === '/about') {
           window.location.replace('/?view=info');
           return;
         }

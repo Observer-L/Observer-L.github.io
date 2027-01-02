@@ -6,14 +6,16 @@ export interface InfoViewProps {
   profile: ProfileData;
   locale: Locale;
   worksCount: number;
-  essaysCount: number;
+  toolsCount: number;
+  skillsCount: number;
 }
 
 export function InfoView({
   profile,
   locale,
   worksCount,
-  essaysCount,
+  toolsCount,
+  skillsCount,
 }: InfoViewProps) {
   const heroTitle =
     locale === 'zh'
@@ -23,15 +25,15 @@ export function InfoView({
   const stats = [
     {
       value: String(worksCount),
-      label: locale === 'zh' ? '收录作品' : 'Works',
+      label: locale === 'zh' ? '作品与影调' : 'Works',
     },
     {
-      value: String(essaysCount),
-      label: locale === 'zh' ? '中文随笔' : 'Essays',
+      value: String(toolsCount),
+      label: locale === 'zh' ? '开源工具' : 'Tools',
     },
     {
-      value: `${profile.stats.topRepoStars}★`,
-      label: locale === 'zh' ? '代表仓库' : 'Top Repo',
+      value: String(skillsCount),
+      label: locale === 'zh' ? 'Skills & MCP' : 'Skills & MCP',
     },
     {
       value: String(profile.stats.activeSince),

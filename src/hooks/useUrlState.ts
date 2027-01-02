@@ -6,7 +6,6 @@ export interface UrlState {
   cat: CategoryId;
   sort: SortId;
   item: string | null;
-  essay: string | null;
   lang: Locale;
 }
 
@@ -14,23 +13,20 @@ export interface UpdateUrlOptions {
   replace?: boolean;
 }
 
-const VALID_VIEWS = new Set<ViewId>(['showcase', 'tools', 'archive', 'skills', 'writing', 'info']);
+const VALID_VIEWS = new Set<ViewId>(['showcase', 'tools', 'skills', 'info']);
 const VALID_CATS = new Set<CategoryId>([
   'all',
   'creative-tools',
   'ai-film',
   'visual-looks',
-  'web-apps',
-  'data-viz',
 ]);
-const VALID_SORTS = new Set<SortId>(['recent', 'featured', 'popular']);
+const VALID_SORTS = new Set<SortId>(['recent', 'featured']);
 
 const DEFAULT_STATE: UrlState = {
   view: 'showcase',
   cat: 'all',
   sort: 'recent',
   item: null,
-  essay: null,
   lang: 'zh',
 };
 
@@ -53,14 +49,12 @@ function parseSearch(search: string): UrlState {
   const lang: Locale = rawLang === 'en' ? 'en' : 'zh';
 
   const rawItem = params.get('item')?.trim() || null;
-  const rawEssay = params.get('essay')?.trim() || null;
 
   return {
     view,
     cat,
     sort,
     item: rawItem,
-    essay: rawItem ? null : rawEssay,
     lang,
   };
 }
@@ -74,13 +68,11 @@ export function buildUrlFromState(state: UrlState): string {
   if (state.view === 'showcase' && state.cat !== DEFAULT_STATE.cat) {
     params.set('cat', state.cat);
   }
-  if ((state.view === 'showcase' || state.view === 'archive') && state.sort !== DEFAULT_STATE.sort) {
+  if (state.view === 'showcase' && state.sort !== DEFAULT_STATE.sort) {
     params.set('sort', state.sort);
   }
   if (state.item) {
     params.set('item', state.item);
-  } else if (state.essay) {
-    params.set('essay', state.essay);
   }
   if (state.lang !== DEFAULT_STATE.lang) {
     params.set('lang', state.lang);
@@ -116,14 +108,6 @@ export function useUrlState() {
     (patch: Partial<UrlState>, options: UpdateUrlOptions = {}) => {
       setState((prev) => {
         const next: UrlState = { ...prev, ...patch };
-        if (next.item && next.essay) {
-          if (patch.item !== undefined) {
-            next.essay = null;
-          } else {
-            next.item = null;
-          }
-        }
-
         const prevUrl = buildUrlFromState(prev);
         const nextUrl = buildUrlFromState(next);
 

@@ -11,7 +11,6 @@ interface NavItemDef {
   id: ViewId;
   label: LocalizedText;
   badge?: 'new';
-  showEssayCount?: boolean;
 }
 
 interface NavGroupDef {
@@ -27,7 +26,6 @@ const NAV_GROUPS: NavGroupDef[] = [
     items: [
       { id: 'showcase', label: { zh: '作品集', en: 'Showcase' } },
       { id: 'tools', label: { zh: '工具', en: 'Tools' }, badge: 'new' },
-      { id: 'archive', label: { zh: '归档', en: 'Archive' } },
     ],
   },
   {
@@ -35,7 +33,6 @@ const NAV_GROUPS: NavGroupDef[] = [
     label: { zh: '资源', en: 'Resources' },
     items: [
       { id: 'skills', label: { zh: '技能', en: 'Skills' } },
-      { id: 'writing', label: { zh: '写作', en: 'Writing' }, showEssayCount: true },
       { id: 'info', label: { zh: '关于', en: 'Info' } },
     ],
   },
@@ -51,7 +48,6 @@ export interface ShellProps {
   activeView: ViewId;
   locale: Locale;
   profile: ProfileData;
-  essaysCount: number;
   isInspectorOpen: boolean;
   getViewHref: (view: ViewId) => string;
   onSelectView: (view: ViewId) => void;
@@ -83,7 +79,6 @@ export function Shell({
   activeView,
   locale,
   profile,
-  essaysCount,
   isInspectorOpen,
   getViewHref,
   onSelectView,
@@ -186,9 +181,6 @@ export function Shell({
               <span>{item.label[locale]}</span>
               {item.badge === 'new' && (
                 <span className="nav-badge nav-badge--new">new</span>
-              )}
-              {item.showEssayCount && (
-                <span className="nav-count">{essaysCount}</span>
               )}
               {isActive &&
                 (isMobile ? (

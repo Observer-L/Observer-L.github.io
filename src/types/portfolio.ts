@@ -5,15 +5,9 @@ export interface LocalizedText {
   en: string;
 }
 
-export type ViewId = 'showcase' | 'tools' | 'archive' | 'skills' | 'writing' | 'info';
+export type ViewId = 'showcase' | 'tools' | 'skills' | 'info';
 
-export type CategoryId =
-  | 'all'
-  | 'creative-tools'
-  | 'ai-film'
-  | 'visual-looks'
-  | 'web-apps'
-  | 'data-viz';
+export type CategoryId = 'all' | 'creative-tools' | 'ai-film' | 'visual-looks';
 
 export type SortId = 'recent' | 'featured' | 'popular';
 
@@ -47,7 +41,7 @@ export interface WorkItem {
   featuredRank?: number;
   stars?: number;
   badge?: 'new' | 'live';
-  kind: 'project' | 'look-study' | 'archive';
+  kind: 'project' | 'look-study';
   accentColor: string;
   monogram: string;
   aspectRatio: number;
@@ -100,22 +94,6 @@ export interface SkillItem {
   installAriaLabel?: LocalizedText;
 }
 
-export type EssayGroupId = 'ai-tech' | 'design-systems' | 'digital-society';
-
-export interface EssayItem {
-  id: string;
-  slug: string;
-  title: LocalizedText;
-  subtitle?: LocalizedText;
-  date: string;
-  year: number;
-  group: EssayGroupId;
-  excerpt: LocalizedText;
-  readMinutes: number;
-  paragraphs: string[];
-  coverSrc?: string;
-}
-
 export interface NowWidgetItem {
   id: string;
   label: LocalizedText;
@@ -139,7 +117,6 @@ export interface ProfileData {
   role: LocalizedText;
   siteUrl: string;
   avatarUrl: string;
-  legacyPortraitSrc: string;
   shortBio: LocalizedText;
   extendedBio: LocalizedText[];
   statusLabel: LocalizedText;
@@ -150,7 +127,6 @@ export interface ProfileData {
   };
   stats: {
     publicRepos: number;
-    topRepoStars: number;
     activeSince: number;
   };
   nowItems: NowWidgetItem[];
