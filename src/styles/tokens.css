@@ -1,0 +1,141 @@
+/* ==========================================================================
+   Design Tokens — Reconciled 1:1 with https://recent.design/
+   Strictly Light Mode · OKLCH Color System · Two-Weight Typography (400/500)
+   ZERO auth/login tokens · ZERO multiplayer cursor/presence tokens
+   ========================================================================== */
+
+:root {
+  color-scheme: light;
+
+  /* ── Surfaces ─────────────────────────────────────────────────────────── */
+  --bg-canvas:        oklch(100% 0 0);          /* #ffffff — page & sticky toolbar */
+  --bg-elevated:      oklch(99.5% 0 0);         /* #fefefe — subtle raised surface */
+  --bg-surface:       oklch(97% 0 0);           /* #f5f5f5 — media placeholder & hover bg */
+  --bg-widget:        oklch(0% 0 0 / 0.024);    /* subtle Column-N "Now" widget surface */
+  --bg-pill:          oklch(0% 0 0 / 0.063);    /* inactive filter pill & soft button fill */
+  --bg-pill-hover:    oklch(0% 0 0 / 0.09);     /* inactive pill & soft button hover fill */
+  --bg-overlay-dark:  oklch(0% 0 0 / 0.447);    /* translucent dark media overlay pill/btn */
+  --bg-overlay-hover: oklch(0% 0 0 / 0.486);    /* dark media overlay hover */
+  --bg-backdrop:      oklch(100% 0 0 / 0.72);   /* frosted light lightbox veil over feed */
+  --bg-scrim:         oklch(15% 0 0 / 0.4);     /* subtle mobile drawer backdrop */
+  --bg-selection:     #0000001f;                /* native text selection */
+
+  /* ── Ink (Text & Icons) ───────────────────────────────────────────────── */
+  --ink-primary:      oklch(15% 0 0);           /* #0b0b0b — titles, active nav, active pill */
+  --ink-primary-hov:  oklch(39% 0 0);           /* solid button hover */
+  --ink-secondary:    oklch(0% 0 0 / 0.486);    /* taglines, inactive nav/pills, descriptions */
+  --ink-tertiary:     oklch(0% 0 0 / 0.267);    /* section eyebrows, copyright, carets */
+  --ink-inverse:      oklch(100% 0 0);          /* text on solid dark buttons & media pills */
+
+  /* ── Borders & Hairlines ──────────────────────────────────────────────── */
+  --border-hairline:  oklch(0% 0 0 / 0.063);    /* 1px inner border overlay on media cards */
+  --border-subtle:    oklch(0% 0 0 / 0.09);     /* inset frame / tool card hairline */
+  --border-strong:    oklch(0% 0 0 / 0.122);    /* interactive control hairline */
+  --border-divider:   oklch(94% 0 0);           /* #ebebeb — spec dividers, 1712px frame */
+  --border-dashed:    oklch(0% 0 0 / 0.153);    /* dashed utility circle button */
+  --border-dashed-hv: oklch(0% 0 0 / 0.267);    /* dashed circle hover / focus border */
+  --border-white-16:  oklch(100% 0 0 / 0.16);   /* inset light rim on dark media overlays */
+
+  /* ── Micro Accents (Focus Rings & Quiet Status Dots Only) ─────────────── */
+  --accent-focus:     oklch(66% 0.246 260);     /* focus-visible ring on media cards & links */
+  --accent-new:       oklch(64% 0.28 350);      /* inline "new" micro-label in sidebar nav */
+  --accent-orange:    oklch(68% 0.27 48);       /* subtle highlight accent */
+  --accent-orange-hv: oklch(62% 0.26 48);
+  --accent-green:     oklch(70% 0.27 145);      /* "live" / active status dot */
+  --accent-green-ink: oklch(28% 0.13 145);
+  --accent-yellow:    oklch(86% 0.21 95);       /* WIP / beta micro accent */
+  --accent-yellow-ink:oklch(38% 0.12 95);
+
+  /* ── Typography ───────────────────────────────────────────────────────── */
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "PingFang SC",
+               "Hiragino Sans GB", "Noto Sans SC", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "Departure Mono", "JetBrains Mono", ui-monospace, SFMono-Regular,
+               Menlo, Monaco, Consolas, monospace;
+
+  --text-xs:   11px;  /* media counters, micro badges */
+  --text-sm:   12px;  /* "new" badge, captions, compact metadata */
+  --text-base: 13px;  /* body, nav, pills, buttons, rows, footer */
+  --text-md:   14px;  /* grouped section headers */
+  --text-lg:   16px;  /* page <h1>, inspector title, lg controls */
+  --text-xl:   20px;  /* reader essay title */
+  --text-hero: 48px;  /* editorial /info hero title (32px on mobile) */
+
+  --leading-tight: 1;
+  --leading-snug:  1.2;
+  --leading-base:  1.4;
+  --leading-prose: 1.55; /* comfortable Chinese/English essay prose */
+
+  --tracking-btn:    -0.041px;
+  --tracking-btn-lg: -0.175px;
+  --tracking-tight:  -0.0175em;
+
+  --weight-regular: 400;
+  --weight-medium:  500; /* MAX font-weight across entire design system */
+
+  /* ── Radii ────────────────────────────────────────────────────────────── */
+  --radius-xs:   4px;     /* dropdown items, inline tags */
+  --radius-card: 8px;     /* feed cards, tool cards, widgets, popups */
+  --radius-md:   10px;    /* interactive list rows */
+  --radius-lg:   12px;    /* secondary sheets */
+  --radius-xl:   16px;    /* mobile drawers & dialog sheets */
+  --radius-pill: 9999px;  /* pills, buttons, icon circles, active dot */
+
+  /* ── Shadows ──────────────────────────────────────────────────────────── */
+  --shadow-raised:
+    0 0 0 0.5px oklch(0% 0 0 / 0.08),
+    0 1px 1px -1px oklch(0% 0 0 / 0.2),
+    0 1px 2px oklch(0% 0 0 / 0.08);
+  --shadow-badge:
+    0 1px 2px oklch(0% 0 0 / 0.06),
+    0 0 0 1px oklch(0% 0 0 / 0.05);
+  --shadow-popover:
+    0 1px 3px oklch(0% 0 0 / 0.06),
+    0 4px 12px oklch(0% 0 0 / 0.05),
+    0 0 0 1px oklch(0% 0 0 / 0.04);
+  --shadow-stage:
+    0 2px 5px oklch(0% 0 0 / 0.06),
+    0 10px 24px oklch(0% 0 0 / 0.07),
+    0 0 0 1px oklch(0% 0 0 / 0.03);
+  --shadow-media-overlay:
+    inset 0 0 0 1px oklch(100% 0 0 / 0.16);
+
+  /* ── Layout Geometry & Spacing ────────────────────────────────────────── */
+  --shell-max-w:   1680px;
+  --shell-pad:     16px;
+  --sidebar-w:     220px;
+  --sidebar-gap:   32px;
+  --main-offset:   252px;  /* 220px sidebar + 32px gutter */
+  --drawer-w:      292px;  /* 3-zone split inspector metadata drawer */
+  --grid-gap:      12px;   /* masonry & grid gutter */
+  --control-h:     28px;   /* pills, buttons, header, icon circles */
+  --control-h-lg:  40px;
+  --fade-mask-sz:  24px;   /* horizontal & vertical scroll-fade edge */
+
+  /* ── Z-Index Stack ────────────────────────────────────────────────────── */
+  --z-toolbar:     20;
+  --z-main:        30;
+  --z-stage:       35;
+  --z-drawer:      40;
+  --z-sidebar:     45;
+  --z-popover:     50;
+  --z-mobile-nav:  55;
+  --z-mobile-sheet:60;
+
+  /* ── Motion ───────────────────────────────────────────────────────────── */
+  --ease-snap:     cubic-bezier(0.2, 0, 0, 1);
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-burger:   cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-standard: cubic-bezier(0.4, 0, 0.2, 1);
+
+  --dur-fast:      120ms;
+  --dur-med:       180ms;
+  --dur-slow:      280ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --dur-fast: 0ms;
+    --dur-med:  0ms;
+    --dur-slow: 0ms;
+  }
+}

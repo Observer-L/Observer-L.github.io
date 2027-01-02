@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Redirecting — Observer-L · 观测者</title>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <script>
+      (function () {
+        var path = window.location.pathname.replace(/\/+$/, '');
+        // Never interfere with sibling GitHub Pages project sites like /vhs-studio/
+        if (path === '/vhs-studio' || path.indexOf('/vhs-studio/') === 0) {
+          return;
+        }
+        var legacyProjects = {
+          '/project/mining-twitter-data-with-python': '/?item=mining-twitter-data-with-python',
+          '/project/crazy-pandaman': '/?item=crazy-pandaman',
+          '/project/nfu-guide-map': '/?item=nfu-guide-map',
+          '/project/nfu-laf': '/?item=nfu-laf',
+          '/project/gaodemap-search-api-poi-visualization': '/?item=gaode-poi-viz',
+          '/project/china-earthquakes-visualization': '/?item=china-earthquakes-viz'
+        };
+        if (legacyProjects[path]) {
+          window.location.replace(legacyProjects[path]);
+          return;
+        }
+        if (path === '/blog' || path.indexOf('/blog/') === 0) {
+          window.location.replace('/?view=writing');
+          return;
+        }
+        if (path === '/about') {
+          window.location.replace('/?view=info');
+          return;
+        }
+        window.location.replace('/');
+      })();
+    </script>
+    <noscript>
+      <meta http-equiv="refresh" content="0;url=/" />
+    </noscript>
+  </head>
+  <body style="font-family: Inter, -apple-system, BlinkMacSystemFont, sans-serif; font-size: 13px; color: #1c1c1c; background: #fff; display: grid; place-items: center; min-height: 100vh; margin: 0;">
+    <p>Redirecting to <a href="/" style="color: #1c1c1c;">observer-l.github.io</a>…</p>
+  </body>
+</html>

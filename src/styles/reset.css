@@ -1,0 +1,358 @@
+/* ==========================================================================
+   Base Reset & Core Primitives (Buttons, Pills, Monospace, Utilities)
+   Two-weight discipline: strictly font-weight 400 & 500 only.
+   ========================================================================== */
+
+*,
+*::before,
+*::after,
+::backdrop,
+::file-selector-button {
+  box-sizing: border-box;
+  border: 0 solid;
+}
+
+html {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: clip;
+  scrollbar-gutter: stable;
+  color: var(--ink-primary);
+  color-scheme: light;
+  background-color: var(--bg-canvas);
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: var(--leading-base);
+  text-size-adjust: 100%;
+}
+
+body {
+  min-height: 100%;
+  margin: 0;
+  color: inherit;
+  background-color: inherit;
+  font-size: var(--text-base);
+  font-weight: var(--weight-regular);
+  line-height: inherit;
+}
+
+::selection {
+  background-color: var(--bg-selection);
+}
+
+button,
+input,
+optgroup,
+select,
+textarea {
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+}
+
+button,
+select {
+  text-transform: none;
+}
+
+button,
+[type="button"],
+[type="reset"],
+[type="submit"] {
+  padding: 0;
+  border: 0;
+  background-color: transparent;
+  appearance: button;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-size: inherit;
+  font-weight: inherit;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+p,
+figure,
+blockquote,
+dl,
+dd {
+  margin: 0;
+}
+
+ol,
+ul,
+menu {
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+img,
+svg,
+video,
+canvas {
+  display: block;
+}
+
+img,
+video {
+  max-width: 100%;
+  height: auto;
+}
+
+strong,
+b {
+  font-weight: var(--weight-medium);
+}
+
+[hidden] {
+  display: none !important;
+}
+
+/* ── Shared Typography & Utility Helpers ───────────────────────────────── */
+
+.mono {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border-width: 0;
+}
+
+/* Progressive superellipse squircle for geometric app emblems */
+.squircle {
+  border-radius: var(--radius-card);
+  corner-shape: superellipse(1.45);
+}
+
+/* ── Tactile Button System (solid / raised / soft / ghost) ─────────────── */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  flex-shrink: 0;
+  height: var(--control-h);
+  padding-inline: 12px;
+  border-radius: var(--radius-pill);
+  border-style: solid;
+  border-width: 1px;
+  border-color: transparent;
+  font-size: var(--text-base);
+  font-weight: var(--weight-regular);
+  line-height: var(--leading-base);
+  letter-spacing: var(--tracking-btn);
+  white-space: nowrap;
+  user-select: none;
+  cursor: pointer;
+  position: relative;
+  transform-origin: center;
+  transition-property: background-color, border-color, box-shadow, color, transform;
+  transition-duration: var(--dur-fast);
+  transition-timing-function: var(--ease-snap);
+}
+
+.btn:focus-visible {
+  outline: 2px solid var(--ink-primary);
+  outline-offset: 2px;
+}
+
+.btn:active:not(:disabled):not([aria-disabled="true"]) {
+  transform: scale(0.97);
+}
+
+.btn:disabled,
+.btn[aria-disabled="true"] {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.btn--lg {
+  height: var(--control-h-lg);
+  padding-inline: 16px;
+  gap: 8px;
+  font-size: var(--text-lg);
+  letter-spacing: var(--tracking-btn-lg);
+}
+
+.btn--icon {
+  width: var(--control-h);
+  height: var(--control-h);
+  padding-inline: 0;
+  aspect-ratio: 1;
+}
+
+.btn--icon.btn--lg {
+  width: var(--control-h-lg);
+  height: var(--control-h-lg);
+}
+
+/* Solid dark CTA */
+.btn--solid {
+  background-color: var(--ink-primary);
+  border-color: var(--ink-primary);
+  color: var(--ink-inverse);
+}
+
+@media (hover: hover) {
+  .btn--solid:hover:not(:disabled):not([aria-disabled="true"]) {
+    background-color: var(--ink-primary-hov);
+    border-color: var(--ink-primary-hov);
+  }
+}
+
+/* Raised white tactile pill (sort trigger & secondary controls) */
+.btn--raised {
+  border-width: 0;
+  background-color: var(--bg-canvas);
+  color: var(--ink-primary);
+  box-shadow: var(--shadow-raised);
+}
+
+@media (hover: hover) {
+  .btn--raised:hover:not(:disabled):not([aria-disabled="true"]),
+  .btn--raised[aria-expanded="true"] {
+    background-color: var(--bg-surface);
+  }
+}
+
+/* Soft muted surface button (inspector close/nav arrows, subtle CTAs) */
+.btn--soft {
+  background-color: var(--bg-pill);
+  border-color: transparent;
+  color: var(--ink-secondary);
+}
+
+@media (hover: hover) {
+  .btn--soft:hover:not(:disabled):not([aria-disabled="true"]) {
+    background-color: var(--bg-pill-hover);
+    color: var(--ink-primary);
+  }
+}
+
+/* Ghost button (header/mobile icon buttons) */
+.btn--ghost {
+  background-color: transparent;
+  border-color: transparent;
+  color: var(--ink-primary);
+}
+
+@media (hover: hover) {
+  .btn--ghost:hover:not(:disabled):not([aria-disabled="true"]) {
+    background-color: var(--bg-surface);
+  }
+}
+
+/* Dashed architectural circle utility button */
+.btn--dashed {
+  background-color: transparent;
+  border: 1px dashed var(--border-dashed);
+  color: var(--ink-tertiary);
+}
+
+@media (hover: hover) {
+  .btn--dashed:hover:not(:disabled):not([aria-disabled="true"]) {
+    border-color: var(--border-dashed-hv);
+    color: var(--ink-secondary);
+  }
+}
+
+/* ── Filter & Tag Pill ─────────────────────────────────────────────────── */
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  flex-shrink: 0;
+  height: var(--control-h);
+  padding-inline: 12px;
+  border-radius: var(--radius-pill);
+  border: 1px solid transparent;
+  font-size: var(--text-base);
+  font-weight: var(--weight-regular);
+  line-height: var(--leading-base);
+  white-space: nowrap;
+  user-select: none;
+  cursor: pointer;
+  background-color: var(--bg-pill);
+  color: var(--ink-secondary);
+  transform-origin: center;
+  transition-property: background-color, color, transform;
+  transition-duration: var(--dur-fast);
+  transition-timing-function: var(--ease-snap);
+}
+
+.pill:focus-visible {
+  outline: 2px solid var(--ink-primary);
+  outline-offset: 2px;
+}
+
+.pill:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+@media (hover: hover) {
+  .pill:hover:not(:disabled):not(.is-active):not([aria-pressed="true"]) {
+    background-color: var(--bg-pill-hover);
+    color: var(--ink-primary);
+  }
+}
+
+.pill.is-active,
+.pill[aria-pressed="true"] {
+  background-color: var(--ink-primary);
+  color: var(--ink-inverse);
+  cursor: default;
+}
+
+.pill--static {
+  cursor: default;
+}
+
+.pill--static:active {
+  transform: none;
+}
+
+/* ── Reduced Motion Overrides ──────────────────────────────────────────── */
+
+@media (prefers-reduced-motion: reduce) {
+  .btn,
+  .pill {
+    transition-duration: 0s;
+  }
+
+  .btn:active:not(:disabled):not([aria-disabled="true"]),
+  .pill:active:not(:disabled) {
+    transform: none;
+  }
+}

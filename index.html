@@ -1,55 +1,66 @@
----
-layout: default
-title: 🚶 Do not go gentle into that good night
-description: 个人博客
-featured_image: /images/favicon.png
----
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Observer-L · 观测者</title>
+    <meta
+      name="description"
+      content="Observer-L (观测者) — Creative technologist building WebGL 2 analog film tools (VHS Studio), AI video director agent skills (SD-Director), and Blender virtual camera workflows."
+    />
+    <meta name="author" content="Observer-L (观测者)" />
+    <meta name="theme-color" content="#ffffff" />
+    <link rel="canonical" href="https://observer-l.github.io/" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 
-<section class="intro">
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://observer-l.github.io/" />
+    <meta property="og:title" content="Observer-L · 观测者" />
+    <meta
+      property="og:description"
+      content="Creative tools, WebGL 2 film emulation, AI filmmaking agent skills, Blender workflows, and archived writing."
+    />
+    <meta property="og:image" content="https://observer-l.github.io/images/projects/vhs-editor.jpg" />
 
-	<div class="wrap">
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Observer-L · 观测者" />
+    <meta
+      name="twitter:description"
+      content="Creative tools, WebGL 2 film emulation, AI filmmaking agent skills, and Blender workflows."
+    />
+    <meta name="twitter:image" content="https://observer-l.github.io/images/projects/vhs-editor.jpg" />
 
-		<h1>❔ Do not go gentle into that good night. 🚶</h1>
-		<p>I AM EVERYONE, I AM NO ONE, I AM WHAT I AM.</p>
+    <!-- Typography: Inter (400/500 only), JetBrains Mono (400), Noto Sans SC (400/500) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=JetBrains+Mono:wght@400&family=Noto+Sans+SC:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
 
-	</div>
-
-</section>
-
-<section class="portfolio">
-
-	<div class="content-wrap portfolio-wrap">
-
-		{% for project in site.projects reversed %}
-
-		<div class="portfolio-item">
-
-			<a class="portfolio-item__link" href="{{ project.url }}">
-
-				<div class="portfolio-item__image">
-					<img src="{{ project.featured_image  }}" alt="{{ project.title }}">
-				</div>
-
-				<div class="portfolio-item__content">
-					<div class="portfolio-item__info">
-						<h2 class="portfolio-item__title">{{ project.title }}</h2>
-            <p class="portfolio-item__subtitle">
-              {% if project.subtitle != '' %}
-              {{ project.subtitle }}<br/>
-              {{ project.date | date_to_long_string }}
-              {% else %}
-              {{ project.date | date_to_long_string }}
-              {% endif %}
-            </p>
-					</div>
-				</div>
-
-			</a>
-
-		</div>
-
-		{% endfor %}
-
-	</div>
-
-</section>
+    <!-- Structured Data (Person) -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "观测者",
+        "alternateName": ["Observer-L", "LinLi"],
+        "url": "https://observer-l.github.io/",
+        "image": "https://avatars.githubusercontent.com/u/28595171?v=4",
+        "description": "Creative technologist building WebGL 2 analog film tools, AI video director agent skills, and Blender filmmaking workflows.",
+        "email": "mailto:epcobserver@gmail.com",
+        "sameAs": [
+          "https://github.com/Observer-L",
+          "https://instagram.com/linli.ll",
+          "https://observer-l.github.io/vhs-studio/"
+        ]
+      }
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
