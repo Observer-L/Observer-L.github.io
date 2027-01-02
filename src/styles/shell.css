@@ -162,9 +162,24 @@
 .brand-mark__icon {
   width: 28px;
   height: 28px;
+  border-radius: var(--radius-pill);
+  overflow: hidden;
   flex-shrink: 0;
-  border-radius: 6px;
-  corner-shape: superellipse(1.45);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  object-fit: cover;
+  background-color: var(--bg-surface);
+  box-shadow: 0 0 0 1px oklch(0% 0 0 / 0.08);
+}
+
+.brand-mark__icon img,
+.brand-mark__img {
+  width: 100%;
+  height: 100%;
+  border-radius: var(--radius-pill);
+  object-fit: cover;
+  display: block;
 }
 
 .brand-mark__name {

@@ -14,7 +14,7 @@ export interface UpdateUrlOptions {
   replace?: boolean;
 }
 
-const VALID_VIEWS = new Set<ViewId>(['showcase', 'tools', 'archive', 'writing', 'info']);
+const VALID_VIEWS = new Set<ViewId>(['showcase', 'tools', 'archive', 'skills', 'writing', 'info']);
 const VALID_CATS = new Set<CategoryId>([
   'all',
   'creative-tools',

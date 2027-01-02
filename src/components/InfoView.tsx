@@ -44,6 +44,13 @@ export function InfoView({
   return (
     <section className="info-view" aria-labelledby="info-hero-title">
       <header className="info-hero">
+        <img
+          className="info-avatar"
+          src={profile.avatarUrl}
+          alt={profile.handle}
+          width={48}
+          height={48}
+        />
         <h1 id="info-hero-title" className="info-hero__title">
           {heroTitle}
         </h1>

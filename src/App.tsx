@@ -12,6 +12,7 @@ import type {
 import { PROFILE } from './data/profile';
 import { WORKS } from './data/works';
 import { TOOLS } from './data/tools';
+import { SKILL_GROUPS, SKILLS } from './data/skills';
 import { ESSAYS, ESSAY_GROUPS } from './data/writing';
 import { useBodyScrollLock } from './hooks/useBodyScrollLock';
 import { useUrlState } from './hooks/useUrlState';
@@ -21,6 +22,7 @@ import { FeedToolbar } from './components/FeedToolbar';
 import { MasonryFeed } from './components/MasonryFeed';
 import { ToolCardGrid } from './components/ToolCardGrid';
 import { ArchiveGrid } from './components/ArchiveGrid';
+import { SkillsView } from './components/SkillsView';
 import { WritingView } from './components/WritingView';
 import { InfoView } from './components/InfoView';
 import { ItemInspector } from './components/ItemInspector';
@@ -40,10 +42,10 @@ const VIEW_HEADERS: Record<ViewId, ViewHeaderCopy> = {
     },
   },
   tools: {
-    title: { zh: '工具与技能', en: 'Tools & Skills' },
+    title: { zh: '工具', en: 'Tools' },
     tagline: {
-      zh: '浏览器端创意软件、AI 视频导演 Agent Skill 与 Blender 工作流工具',
-      en: 'Browser creative software, AI video agent skills, and Blender workflows ready to run',
+      zh: '浏览器端创意软件、AI 影视工具链与 Blender 工作流，开箱即用',
+      en: 'Browser creative software, AI filmmaking toolkits, and Blender workflows ready to run',
     },
   },
   archive: {
@@ -51,6 +53,13 @@ const VIEW_HEADERS: Record<ViewId, ViewHeaderCopy> = {
     tagline: {
       zh: '2017–2027 历年开源项目、小程序、数据可视化与历史案例完整目录',
       en: '2017–2027 catalog of open-source repositories, web apps, and data visualizations',
+    },
+  },
+  skills: {
+    title: { zh: '技能', en: 'Skills' },
+    tagline: {
+      zh: '我公开发布的 Agent Skills 与 MCP 工具，点击复制安装命令。',
+      en: 'Public Agent Skills and MCP tools built by Observer-L.',
     },
   },
   writing: {
@@ -355,6 +364,14 @@ export function App() {
                 onSelectItem={handleSelectWork}
               />
             </>
+          )}
+
+          {activeView === 'skills' && (
+            <SkillsView
+              groups={SKILL_GROUPS}
+              skills={SKILLS}
+              locale={locale}
+            />
           )}
 
           {activeView === 'writing' && (

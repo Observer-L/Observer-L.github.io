@@ -11,7 +11,7 @@ export const PROFILE: ProfileData = {
     en: 'Creative Technologist · AI Film & WebGL Tools',
   },
   siteUrl: 'https://observer-l.github.io',
-  avatarUrl: 'https://avatars.githubusercontent.com/u/28595171?v=4',
+  avatarUrl: '/images/avatar.jpg',
   legacyPortraitSrc: '/images/legacy/about02.png',
   shortBio: {
     zh: '探索浏览器端 WebGL 模拟胶片成像、AI 视频导演 Agent 技能与 Blender 轻量影视预演工具。',

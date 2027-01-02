@@ -5,7 +5,7 @@ export interface LocalizedText {
   en: string;
 }
 
-export type ViewId = 'showcase' | 'tools' | 'archive' | 'writing' | 'info';
+export type ViewId = 'showcase' | 'tools' | 'archive' | 'skills' | 'writing' | 'info';
 
 export type CategoryId =
   | 'all'
@@ -72,6 +72,32 @@ export interface ToolItem {
   liveUrl?: string;
   repoUrl: string;
   tags: string[];
+}
+
+export type SkillGroupId = 'ai-film' | '3d-previz' | 'mcp';
+
+export interface SkillGroup {
+  id: SkillGroupId;
+  label: LocalizedText;
+  unit: {
+    singular: LocalizedText;
+    plural: LocalizedText;
+  };
+}
+
+export interface SkillItem {
+  id: string;
+  slug: string;
+  group: SkillGroupId;
+  displayName: string;
+  description: LocalizedText;
+  avatarSrc: string;
+  href: string;
+  repoUrl: string;
+  metaLabel: string;
+  installCmd: string;
+  installLabel?: LocalizedText;
+  installAriaLabel?: LocalizedText;
 }
 
 export type EssayGroupId = 'ai-tech' | 'design-systems' | 'digital-society';

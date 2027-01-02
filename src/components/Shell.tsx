@@ -26,14 +26,15 @@ const NAV_GROUPS: NavGroupDef[] = [
     label: { zh: '作品', en: 'Work' },
     items: [
       { id: 'showcase', label: { zh: '作品集', en: 'Showcase' } },
-      { id: 'tools', label: { zh: '工具与技能', en: 'Tools & Skills' }, badge: 'new' },
+      { id: 'tools', label: { zh: '工具', en: 'Tools' }, badge: 'new' },
       { id: 'archive', label: { zh: '归档', en: 'Archive' } },
     ],
   },
   {
-    id: 'more',
-    label: { zh: '更多', en: 'More' },
+    id: 'resources',
+    label: { zh: '资源', en: 'Resources' },
     items: [
+      { id: 'skills', label: { zh: '技能', en: 'Skills' } },
       { id: 'writing', label: { zh: '写作', en: 'Writing' }, showEssayCount: true },
       { id: 'info', label: { zh: '关于', en: 'Info' } },
     ],

@@ -440,7 +440,276 @@
   pointer-events: none;
 }
 
-/* ── 4. Centered Editorial /info About Page (recent.design /info pattern) */
+/* ── 4. Skills Directory (exact recent.design/skills anatomy) ──────────── */
+
+.skills-view {
+  display: flex;
+  flex-direction: column;
+  gap: 48px;
+  width: 100%;
+  max-width: 996px;
+  padding-top: 32px;
+  padding-bottom: 48px;
+}
+
+@media (width >= 1024px) {
+  .skills-view {
+    padding-top: 48px;
+  }
+}
+
+.skills-group {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.skills-group__header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: var(--control-h);
+}
+
+.skills-group__title {
+  margin: 0;
+  font-size: var(--text-md);
+  font-weight: var(--weight-medium);
+  line-height: var(--leading-base);
+  color: var(--ink-primary);
+}
+
+.skills-group__count {
+  margin: 0;
+  font-size: var(--text-base);
+  font-weight: var(--weight-regular);
+  line-height: var(--leading-base);
+  letter-spacing: var(--tracking-btn);
+  color: var(--ink-secondary);
+}
+
+.skills-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.skills-row {
+  position: relative;
+  display: grid;
+  align-items: center;
+  column-gap: 12px;
+  grid-template-columns: minmax(0, 1fr) 28px;
+  min-height: 56px;
+  padding-block: 12px;
+}
+
+/* Strictly inner dividers only — no top border on first row or bottom on last */
+.skills-row + .skills-row {
+  border-top: 1px solid var(--border-divider);
+}
+
+.skills-row__hit {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border-radius: var(--radius-md);
+  cursor: pointer;
+}
+
+.skills-row__hit:focus-visible {
+  outline: 2px solid var(--accent-focus);
+  outline-offset: 2px;
+}
+
+.skills-row__avatar {
+  grid-column: 2;
+  grid-row: 1;
+  justify-self: end;
+  width: 28px;
+  height: 28px;
+  border-radius: var(--radius-pill);
+  object-fit: cover;
+  display: block;
+  pointer-events: none;
+  background-color: var(--bg-surface);
+  box-shadow: 0 0 0 1px oklch(0% 0 0 / 0.06);
+}
+
+.skills-row__name {
+  grid-column: 1;
+  grid-row: 1;
+  margin: 0;
+  font-size: var(--text-base);
+  font-weight: var(--weight-medium);
+  line-height: var(--leading-base);
+  letter-spacing: var(--tracking-btn);
+  color: var(--ink-primary);
+  pointer-events: none;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+
+.skills-row__desc {
+  grid-column: 1 / span 2;
+  grid-row: 2;
+  margin: 4px 0 0;
+  font-size: var(--text-base);
+  font-weight: var(--weight-regular);
+  line-height: var(--leading-base);
+  letter-spacing: var(--tracking-btn);
+  color: var(--ink-secondary);
+  pointer-events: none;
+  text-wrap: pretty;
+  transition: color var(--dur-fast) var(--ease-snap);
+}
+
+@media (hover: hover) {
+  .skills-row:hover .skills-row__desc {
+    color: oklch(0% 0 0 / 0.72);
+  }
+}
+
+.skills-row__actions {
+  grid-column: 1 / span 2;
+  grid-row: 3;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding-top: 12px;
+  position: relative;
+  z-index: 10;
+}
+
+.skills-row__repo {
+  order: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--ink-secondary);
+  font-size: var(--text-base);
+  font-weight: var(--weight-regular);
+  line-height: var(--leading-base);
+  letter-spacing: var(--tracking-btn);
+  text-decoration: none;
+  white-space: nowrap;
+  position: relative;
+  z-index: 10;
+  transition: color var(--dur-fast) var(--ease-snap);
+}
+
+.skills-row__repo:focus-visible {
+  outline: 2px solid var(--ink-primary);
+  outline-offset: 2px;
+  border-radius: var(--radius-xs);
+}
+
+@media (hover: hover) {
+  .skills-row__repo:hover {
+    color: var(--ink-primary);
+  }
+}
+
+.skills-row__install {
+  order: 1;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 0;
+  border: 1px solid transparent;
+  background-color: transparent;
+  color: var(--ink-secondary);
+  font-family: inherit;
+  font-size: var(--text-base);
+  font-weight: var(--weight-regular);
+  line-height: var(--leading-base);
+  letter-spacing: var(--tracking-btn);
+  cursor: pointer;
+  white-space: nowrap;
+  position: relative;
+  z-index: 10;
+  transition: color var(--dur-med) var(--ease-snap);
+}
+
+.skills-row__install:focus-visible {
+  outline: 2px solid var(--ink-primary);
+  outline-offset: 2px;
+  border-radius: var(--radius-xs);
+}
+
+@media (hover: hover) {
+  .skills-row__install:hover:not(:disabled) {
+    color: var(--ink-primary);
+  }
+}
+
+.skills-row__install.is-copied,
+.skills-row__install:disabled {
+  color: var(--ink-primary);
+  cursor: default;
+}
+
+.skills-row__install-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+}
+
+@media (width >= 640px) {
+  .skills-row {
+    grid-template-columns: 28px minmax(0, 30%) minmax(0, 1fr) 88px auto;
+    min-height: 48px;
+    padding-block: 8px;
+  }
+
+  .skills-row__avatar {
+    grid-column: 1;
+    grid-row: 1;
+    justify-self: start;
+  }
+
+  .skills-row__name {
+    grid-column: 2;
+    grid-row: 1;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    overflow-wrap: normal;
+  }
+
+  .skills-row__desc {
+    grid-column: 3;
+    grid-row: 1;
+    margin-top: 0;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .skills-row__actions {
+    display: contents;
+  }
+
+  .skills-row__repo {
+    order: initial;
+    grid-column: 4;
+    grid-row: 1;
+  }
+
+  .skills-row__install {
+    order: initial;
+    grid-column: 5;
+    grid-row: 1;
+    justify-self: end;
+  }
+}
+
+/* ── 5. Centered Editorial /info About Page (recent.design /info pattern) */
 
 .info-view {
   display: flex;
@@ -464,6 +733,19 @@
   .info-hero {
     padding-block: 80px 44px;
   }
+}
+
+.info-avatar {
+  width: 48px;
+  height: 48px;
+  border-radius: var(--radius-pill);
+  object-fit: cover;
+  display: block;
+  margin-bottom: 16px;
+  background-color: var(--bg-surface);
+  box-shadow:
+    0 0 0 1px oklch(0% 0 0 / 0.08),
+    0 1px 2px oklch(0% 0 0 / 0.06);
 }
 
 .info-hero__title {
@@ -545,7 +827,10 @@
 @media (prefers-reduced-motion: reduce) {
   .tool-card,
   .copy-btn,
-  .writing-row {
+  .writing-row,
+  .skills-row__desc,
+  .skills-row__repo,
+  .skills-row__install {
     transition-duration: 0s;
   }
 
