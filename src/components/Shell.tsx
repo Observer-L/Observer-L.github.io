@@ -32,7 +32,7 @@ const NAV_GROUPS: NavGroupDef[] = [
     id: 'resources',
     label: { zh: '资源', en: 'Resources' },
     items: [
-      { id: 'skills', label: { zh: '技能', en: 'Skills' } },
+      { id: 'skills', label: { zh: 'Skills', en: 'Skills' } },
       { id: 'info', label: { zh: '关于', en: 'Info' } },
     ],
   },

@@ -8,8 +8,8 @@ export const SKILL_GROUPS: SkillGroup[] = [
       en: 'AI Filmmaking',
     },
     unit: {
-      singular: { zh: '项技能', en: 'skill' },
-      plural: { zh: '项技能', en: 'skills' },
+      singular: { zh: '个 Skill', en: 'skill' },
+      plural: { zh: '个 Skills', en: 'skills' },
     },
   },
   {
@@ -19,8 +19,8 @@ export const SKILL_GROUPS: SkillGroup[] = [
       en: '3D Pre-Viz',
     },
     unit: {
-      singular: { zh: '项技能', en: 'skill' },
-      plural: { zh: '项技能', en: 'skills' },
+      singular: { zh: '个 Skill', en: 'skill' },
+      plural: { zh: '个 Skills', en: 'skills' },
     },
   },
   {
@@ -43,7 +43,7 @@ export const SKILLS: SkillItem[] = [
     group: 'ai-film',
     displayName: 'Observer-L/sd-director',
     description: {
-      zh: '面向 Seedance 2.0/2.5/2.6（即梦）的全能视频提示词导演技能：结构化分镜、设备光学与 POV、布光及导演美学配方。',
+      zh: '面向 Seedance 2.0/2.5/2.6（即梦）的全能视频提示词导演 Skill：结构化分镜、设备光学与 POV、布光及导演美学配方。',
       en: 'All-in-one video prompt director skill for Seedance 2.0/2.5/2.6 (Dreamina): structured storyboards, camera/POV optics, lighting & auteur aesthetics.',
     },
     avatarSrc: '/images/avatar.jpg',
@@ -81,7 +81,7 @@ export const SKILLS: SkillItem[] = [
     group: 'mcp',
     displayName: 'Observer-L/vhs-studio-mcp',
     description: {
-      zh: 'VHS Studio 零依赖 stdio MCP Server（15 工具）：让 AI Agent 直接操控本地桌面端滤镜栈、预设、LUT、抓帧与 MP4 导出。',
+      zh: 'VHS Studio 零依赖 stdio MCP Server（15 接口）：让 AI Agent 直接操控本地桌面端滤镜栈、预设、LUT、抓帧与 MP4 导出。',
       en: 'Zero-dependency stdio MCP server (15 tools) letting AI agents drive VHS Studio desktop filter stacks, presets, 3D LUTs, still capture & MP4 export.',
     },
     avatarSrc: '/images/avatar.jpg',

@@ -166,7 +166,7 @@ export function SkillsView({ groups, skills, locale }: SkillsViewProps) {
   if (skills.length === 0) {
     return (
       <div className="feed-empty">
-        {locale === 'zh' ? '暂无公开技能。' : 'No public skills available.'}
+        {locale === 'zh' ? '暂无公开 Skills。' : 'No public skills available.'}
       </div>
     );
   }

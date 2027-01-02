@@ -13,7 +13,7 @@ export const TOOLS: ToolItem[] = [
       en: 'WebGL 2 Analog VHS & Film Workbench',
     },
     summary: {
-      zh: '73 款物理建模模拟视频/照片滤镜、黑柔红光晕、.cube 3D LUT、原片分屏对比、Web Audio 磁带环境音与纯本地 MP4 导出，支持 Electron 与 15 工具 MCP 操控。',
+      zh: '73 款物理建模模拟视频/照片滤镜、黑柔红光晕、.cube 3D LUT、原片分屏对比、Web Audio 磁带环境音与纯本地 MP4 导出，支持 Electron 与 15 接口 MCP 服务。',
       en: '73 physically modeled WebGL 2 & Remotion filters, Black Pro-Mist halation, 3D .cube LUTs, before/after wipe, procedural tape ambience, local MP4 export, Electron desktop & MCP.',
     },
     coverSrc: '/images/projects/vhs-editor.jpg',
@@ -27,32 +27,6 @@ export const TOOLS: ToolItem[] = [
     liveUrl: 'https://observer-l.github.io/vhs-studio/',
     repoUrl: 'https://github.com/Observer-L/vhs-studio',
     tags: ['WebGL 2', 'GLSL', 'TypeScript', '3D LUT', 'MCP'],
-  },
-  {
-    id: 'tool-sd-director',
-    workSlug: 'sd-director',
-    title: {
-      zh: 'SD-Director',
-      en: 'SD-Director',
-    },
-    category: {
-      zh: 'AI 视频导演级 Agent Skill 套件',
-      en: 'Director-Grade AI Video Agent Skill Suite',
-    },
-    summary: {
-      zh: '面向 Seedance 2.0/2.5/2.6（即梦）的「主导演 sd-director + 白模预演 sd-white-model」双 Skill 架构，兼容 Claude Code、Codex、Cursor 与 Antigravity。',
-      en: 'Dual-skill suite (sd-director + sd-white-model) for Seedance 2.0–2.6 / Dreamina covering camera optics, lighting, auteur aesthetics, and headless Blender 3D pre-viz.',
-    },
-    coverSrc: '/images/art/sd-director.svg',
-    monogram: 'SD',
-    badge: 'new',
-    commandLabel: {
-      zh: '一行命令安装 Skill',
-      en: 'Install via Skills CLI',
-    },
-    command: 'npx skills add Observer-L/SD-Director',
-    repoUrl: 'https://github.com/Observer-L/SD-Director',
-    tags: ['Agent Skills', 'Seedance', 'Blender', 'Python'],
   },
   {
     id: 'tool-blender-cam',

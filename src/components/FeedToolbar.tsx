@@ -17,7 +17,6 @@ const CATEGORIES: CategoryOption[] = [
   { id: 'all', label: { zh: '全部', en: 'All' } },
   { id: 'creative-tools', label: { zh: '创意工具', en: 'Creative Tools' } },
   { id: 'ai-film', label: { zh: 'AI 与影视', en: 'AI & Film' } },
-  { id: 'visual-looks', label: { zh: '视觉风格', en: 'Visual Looks' } },
 ];
 
 const SORT_OPTIONS: SortOption[] = [

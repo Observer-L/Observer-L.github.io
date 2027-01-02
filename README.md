@@ -6,7 +6,7 @@ Personal portfolio, creative tools showcase, and public Agent Skills directory f
 
 - **Stack**: Vite 6 + React 19 + TypeScript + vanilla CSS design tokens (`oklch`) + `motion` (`LazyMotion`).
 - **Design Language**: Pure light Swiss/editorial gallery inspired by `recent.design` — two-weight typography (`Inter` 400/500 + `JetBrains Mono` + `Noto Sans SC`), `1680px` shell, pinned `220px` sidebar with circular GitHub avatar, `ResizeObserver` shortest-column masonry, sticky pill toolbar with scroll-fade masks, a 3-zone split lightbox inspector, and a `recent.design/skills`-inspired Agent Skills directory.
-- **Focused Current Scope (2026–2027)**: Highlights Observer-L's current creative-tech & AI filmmaking work (`VHS Studio`, `SD-Director`, `blender-cam-controller`, `jimeng-blender-uploader`, WebGL look studies, and public Agent Skills / MCP tools).
+- **Focused Current Scope (2026–2027)**: Highlights Observer-L's current creative-tech & AI filmmaking work (`VHS Studio`, `SD-Director`, `blender-cam-controller`, `jimeng-blender-uploader`, and public Agent Skills / MCP services).
 - **Zero Auth & Zero Presence Clutter**: Static, zero-backend architecture with no Sign In/Sign Out flows, no multiplayer cursors, and no third-party tracking scripts.
 - **Sibling Pages Safety**: Uses query-parameter navigation (`?view=&cat=&sort=&item=&lang=`) so static GitHub Pages deep links never 404 and never collide with sibling project sites such as [observer-l.github.io/vhs-studio](https://observer-l.github.io/vhs-studio/).
 

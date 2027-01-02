@@ -24,7 +24,6 @@ export interface ItemInspectorProps {
 const CATEGORY_LABELS: Record<Exclude<CategoryId, 'all'>, LocalizedText> = {
   'creative-tools': { zh: '创意工具', en: 'Creative Tools' },
   'ai-film': { zh: 'AI 影像', en: 'AI & Film' },
-  'visual-looks': { zh: '视觉质感', en: 'Visual Looks' },
 };
 
 function clamp(value: number, min: number, max: number): number {

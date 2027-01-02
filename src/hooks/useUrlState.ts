@@ -18,7 +18,6 @@ const VALID_CATS = new Set<CategoryId>([
   'all',
   'creative-tools',
   'ai-film',
-  'visual-looks',
 ]);
 const VALID_SORTS = new Set<SortId>(['recent', 'featured']);
 

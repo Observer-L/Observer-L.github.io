@@ -13,7 +13,7 @@ export const PROFILE: ProfileData = {
   siteUrl: 'https://observer-l.github.io',
   avatarUrl: '/images/avatar.jpg',
   shortBio: {
-    zh: '探索浏览器端 WebGL 模拟胶片成像、AI 视频导演 Agent 技能与 Blender 轻量影视预演工具。',
+    zh: '探索浏览器端 WebGL 模拟胶片成像、AI 视频导演 Agent Skills 与 Blender 轻量影视预演工具。',
     en: 'Building browser WebGL film tools, director-grade AI video agent skills, and lightweight Blender pre-viz workflows.',
   },
   extendedBio: [
@@ -22,8 +22,8 @@ export const PROFILE: ProfileData = {
       en: 'I am Observer-L (观测者 / LinLi), an independent developer crafting creative software, real-time graphics, and AI filmmaking pipelines—maintaining a browser-native WebGL 2 analog film workbench (VHS Studio), a director-grade Agent Skill suite for Seedance / Dreamina (SD-Director), and lightweight Blender 5.x virtual camera and pre-viz add-ons.',
     },
     {
-      zh: '我相信好的工具应当像一台顺手的实体仪器：界面安静、响应直接、参数透明、完全尊重创作者本地的数据与直觉。本站呈现的全部项目、滤镜样本与 Agent Skills 均源自公开的 GitHub 开源仓库。',
-      en: 'I believe creative tools should feel like tactile physical instruments: quiet chrome, immediate feedback, transparent controls, and full respect for local creative ownership. Every project, look study, and Agent Skill presented here ships from public open-source repositories.',
+      zh: '我相信好的工具应当像一台顺手的实体仪器：界面安静、响应直接、参数透明、完全尊重创作者本地的数据与直觉。本站呈现的全部项目与 Agent Skills 均源自公开的 GitHub 开源仓库。',
+      en: 'I believe creative tools should feel like tactile physical instruments: quiet chrome, immediate feedback, transparent controls, and full respect for local creative ownership. Every project and Agent Skill presented here ships from public open-source repositories.',
     },
   ],
   statusLabel: {

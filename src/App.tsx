@@ -32,22 +32,22 @@ const VIEW_HEADERS: Record<ViewId, ViewHeaderCopy> = {
   showcase: {
     title: { zh: '作品集', en: 'Showcase' },
     tagline: {
-      zh: '创意工具、AI 影像工作流与浏览器端胶片视觉风格研究',
-      en: 'Creative tools, AI filmmaking workflows, and analog visual look studies',
+      zh: '创意工具、AI 影像工作流与 Blender 虚拟摄影机',
+      en: 'Creative tools, AI filmmaking workflows, and Blender virtual camera',
     },
   },
   tools: {
     title: { zh: '工具', en: 'Tools' },
     tagline: {
-      zh: '浏览器端创意软件、AI 影视工具链与 Blender 虚拟摄影机',
-      en: 'Browser creative software, AI filmmaking toolkits, and Blender workflows',
+      zh: '浏览器端创意软件与 Blender 影视插件',
+      en: 'Browser creative software and Blender filmmaking add-ons',
     },
   },
   skills: {
-    title: { zh: '技能', en: 'Skills' },
+    title: { zh: 'Skills', en: 'Skills' },
     tagline: {
-      zh: '我公开发布的 Agent Skills 与 MCP 工具，点击复制安装命令。',
-      en: 'Public Agent Skills and MCP tools built by Observer-L.',
+      zh: '我公开发布的 Agent Skills 与 MCP 服务，点击复制安装命令。',
+      en: 'Public Agent Skills and MCP servers built by Observer-L.',
     },
   },
   info: {

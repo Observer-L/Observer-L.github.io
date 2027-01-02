@@ -25,7 +25,7 @@ export function InfoView({
   const stats = [
     {
       value: String(worksCount),
-      label: locale === 'zh' ? '作品与影调' : 'Works',
+      label: locale === 'zh' ? '精选作品' : 'Works',
     },
     {
       value: String(toolsCount),

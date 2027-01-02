@@ -7,7 +7,7 @@ export interface LocalizedText {
 
 export type ViewId = 'showcase' | 'tools' | 'skills' | 'info';
 
-export type CategoryId = 'all' | 'creative-tools' | 'ai-film' | 'visual-looks';
+export type CategoryId = 'all' | 'creative-tools' | 'ai-film';
 
 export type SortId = 'recent' | 'featured' | 'popular';
 
